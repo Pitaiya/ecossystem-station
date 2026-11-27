@@ -1,0 +1,4 @@
+search_roots:
+  - /absolute/path/to/development
+paths:
+  ms-database-scanner: /absolute/path/to/ms-database-scanner
