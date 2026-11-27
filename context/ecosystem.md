@@ -2,6 +2,7 @@
 id: ecosystem
 type: overview
 tags: [pitaiya, architecture]
+repos: [observer, ms-provider, worker-alert-broker, ms-diagnostics]
 ---
 
 # Ecossistema

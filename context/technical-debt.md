@@ -2,6 +2,7 @@
 id: technical-debt
 type: domain
 tags: [technical-debt, scanners]
+repos: [ms-debt-scanner, ms-debt-manager, ms-auto-fixer, ms-database-scanner]
 ---
 
 # Análise de débitos técnicos
