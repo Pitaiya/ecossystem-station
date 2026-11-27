@@ -1,4 +1,5 @@
 *.json linguist-detectable=true
-*.yaml linguist-detectable=true
-*.yml linguist-detectable=true
+*.md linguist-detectable=true -linguist-documentation
+*.yaml linguist-detectable=true -linguist-documentation
+*.yml linguist-detectable=true -linguist-documentation
 *.sh text eol=lf

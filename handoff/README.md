@@ -1,8 +1,11 @@
 # Handoff institucional
 
-A Pitaiya organiza suas aplicações, serviços e contratos em repositórios independentes. A Station reúne as orientações de contribuição e o contexto que conecta esses repositórios.
+A Pitaiya organiza suas aplicações, serviços e contratos em repositórios independentes. A Station reúne as orientações de contribuição e o contexto que conecta esses repositórios. Cada pessoa escolhe como especificar e conduzir sua tarefa.
 
 - Consulte as [convenções de contribuição](../README.md#convenções-de-contribuição) para os padrões recomendados de branches e commits.
 - Use o padrão do template para `AGENTS.md`. Registre particularidades no handoff do repo.
-- Atualize `service.yaml` no repo dono da informação técnica. Registre decisões entre repos em [context/](../context/index.md).
+- Ao encerrar cada tarefa, confira se o contexto ficou atualizado. Registre mudanças duráveis de um serviço em `docs/` no próprio repo. Atualize `service.yaml` se os metadados técnicos mudarem. Atualize [o contexto da Station](../context/index.md) quando a tarefa alterar o produto ou relações entre repos.
+- Use frontmatter `repos` com IDs do `workspace.yaml` nas notas que tratam de serviços específicos. Reserve as notas para contexto útil em tarefas futuras.
 - Mantenha contexto institucional privado na Station. Antes de copiar informações para um repo público, confirme que são adequadas para publicação.
+- Consulte o [fluxo de entrega por PR](submission.md) quando a pessoa pedir commit, push ou abertura de PR.
+- Para criar ou padronizar um repo, siga o [guia de configuração](repository-setup.md).
