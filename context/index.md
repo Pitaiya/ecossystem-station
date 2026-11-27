@@ -1,12 +1,19 @@
 ---
 id: context-index
+title: Contexto da Pitaiya
 type: index
 tags: [pitaiya, architecture]
+repos: []
 ---
 
 # Contexto da Pitaiya
 
-Use o frontmatter YAML para identificar as notas relevantes. Os campos básicos são `id`, `type` e `tags`. Quando a nota tratar de repos específicos, adicione `repos` com IDs do catálogo. Use links relativos no corpo para seguir relações.
+Comece pela [visão do produto](ecosystem.md). Escolha depois as notas relevantes para a tarefa.
 
-- [Mapa do ecossistema](ecosystem.md)
+- [Observação e alertas](observability.md)
 - [Análise de débitos técnicos](technical-debt.md)
+- [Conhecimento e interfaces](knowledge.md)
+
+Todas as notas ficam no mesmo diretório. O frontmatter contém `id`, `title`, `type`, `tags` e `repos`. Use `repos: []` para uma nota geral, ou liste um ou mais IDs do [catálogo](../workspace.yaml). Em uma nota de domínio, a relação com um repo indica relevância para leitura. Dependências técnicas ficam no `service.yaml` de cada serviço.
+
+O [README da Station](../README.md#consultar-o-contexto) mostra como obter em JSON os títulos e caminhos das notas antes de abrir o conteúdo.

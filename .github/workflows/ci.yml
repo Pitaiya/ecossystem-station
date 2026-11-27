@@ -20,6 +20,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install PyYAML==6.0.3
       - run: python scripts/validate.py
+      - run: python scripts/context.py --general
       - run: |
           bash -n scripts/clone.sh
           bash -n scripts/locate.sh
