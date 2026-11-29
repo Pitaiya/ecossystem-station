@@ -2,16 +2,46 @@
 id: technical-debt
 title: Análise de débitos técnicos
 type: domain
-tags: [technical-debt, scanners]
-repos: [ms-debt-scanner, ms-debt-manager, ms-auto-fixer, ms-database-scanner, contracts]
+tags: [technical-debt, scanners, ci]
+repos: [parrot, gem-debt-scanner, ms-debt-manager, ms-auto-fixer, ms-database-scanner, contracts]
 ---
 
 # Análise de débitos técnicos
 
-O `ms-debt-scanner` executa verificações de débito técnico no checkout da CI. O catálogo e a CLI ficam no repo do scanner e usam Ruby. A primeira verificação identifica anotações explícitas de débito com prazo vencido. A action roda em modo informativo, gera um relatório JSON e disponibiliza o caminho do relatório para a CI publicar como artefato.
+Débito técnico é tudo que encarece mudanças futuras num serviço. A Pitaiya separa dois caminhos. O **scan na CI** detecta os débitos **não intencionais**, a partir do repositório. Os débitos **intencionais** (aqueles que a equipe sabe que está assumindo) são registrados pelo `web-app` e pelo CRUD do `ms-debt-manager`, que também mostra os não intencionais.
 
-No desenho atual, o `ms-debt-manager` registra os débitos e o `ms-auto-fixer` fica ligado às sugestões de correção. O diagnóstico de um alerta também pode alimentar esse fluxo. A integração entre o scanner e o manager e o contrato compartilhado de achados ainda precisam ser definidos.
+## Como o scan funciona
 
-O `ms-debt-manager` tem base Go + Chi. O `ms-auto-fixer` foi inicializado em Python + LangChain. O `ms-database-scanner` tem scaffold Go + Chi; seu escopo e sua relação com os demais scanners ainda precisam ser definidos.
+- O [`parrot`](parrot.md) roda na CI do cliente, lê `.parrot` ou `service.yaml`, carrega os scanners instalados e monta o relatório. Ele não tem lógica de detecção.
+- Os scanners são gems em repos próprios com o prefixo `gem-`. Hoje existe o `gem-debt-scanner`, com dois checks: `overdue-debt` (anotações `TODO(debt: AAAA-MM-DD)` com prazo vencido) e `missing-ci-workflow` (repo sem workflow do GitHub Actions).
+- Os scanners **orquestram ferramentas existentes** e normalizam a saída. Só o que usa contexto do serviço é código próprio.
+- A saída é um **achado** padronizado: serviço, check, severidade, título, mensagem, localização, evidência, criticidade, dependências e um `fingerprint` estável. O `fingerprint` não usa número de linha, então o achado não "muda" quando o código se desloca. O formato deve ir para `contracts`.
 
-O repo `contracts` foi reservado para os contratos compartilhados. Veja a [visão do produto](ecosystem.md) e o [fluxo de alertas](observability.md).
+## Débitos novos em Pull Request
+
+O desenho prevê que, em PR, o scan compare o commit base com o do PR por `fingerprint` e marque cada achado como `new` ou `existing`. Só os scans da branch padrão valem como estado oficial dos débitos. Esta comparação ainda não está implementada.
+
+## Comentários e bloqueio no PR
+
+O comentário no PR e o bloqueio de merge são feitos **do lado do servidor**, por uma integração com o GitHub configurada na web, e não pelo job de CI. O job nunca falha por causa de achados. A configuração não fica em arquivo no repo do cliente. Veja [integrações](integrations.md).
+
+## Envio ao manager
+
+O scanner entrega os achados ao `ms-debt-manager` por HTTP, autenticado pela chave de API do cliente e pela identidade do repositório fornecida pela CI. Sem conexão (por exemplo, em PRs de fork, que não recebem secrets), o scan grava o relatório e usa o resumo do job. O `ms-debt-manager` recebe o estado completo a cada scan e decide o que é novo ou resolvido.
+
+## Prioridade
+
+O scanner não calcula prioridade. Ele só copia a criticidade declarada e as dependências diretas do serviço para cada achado. A priorização real considera a criticidade (declarada ou inferida), o grafo de relações entre serviços (mantido pelo `ms-context-manager`) e as métricas de produção (do gateway de [observação](observability.md)). A criação de um card no Jira a partir de um débito já leva a criticidade.
+
+## Checks planejados
+
+Dependências vulneráveis (OSV-Scanner), dependências defasadas (deps.dev, endpoint a confirmar), `TODO`/`FIXME` antigos pela idade no git e desvio entre o `service.yaml` e o repo. Os que dependem do histórico de execuções da CI (pipeline lento, testes instáveis, cobertura) vêm depois.
+
+## Outros componentes
+
+- `ms-auto-fixer`: scaffold em Python e LangChain, ligado às sugestões de correção.
+- `ms-debt-manager`: scaffold em Go e Chi.
+- `ms-database-scanner`: verificação de bancos relacionais (consultas, latência, normalização). Tem escopo e dono próprios, e **não faz parte** da família `parrot`.
+- Um scanner de criticidade, desenhado e ainda sem repo, infere criticidade de sinais estáticos do repo. Veja [o parrot e a configuração](parrot.md).
+
+O repo `contracts` foi reservado para os contratos compartilhados. Veja a [visão do produto](ecosystem.md).
