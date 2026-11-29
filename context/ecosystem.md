@@ -8,10 +8,61 @@ repos: []
 
 # Visão do produto
 
-A Pitaiya reúne ferramentas para ajudar equipes a acompanhar a saúde e a evolução dos seus serviços. O desenho atual conecta [observação e alertas](observability.md), [análise de débitos técnicos](technical-debt.md) e [gestão de conhecimento](knowledge.md). As integrações e interfaces entre essas frentes ainda precisam ser fechadas.
+A Pitaiya ajuda equipes a acompanhar a saúde e a evolução dos seus serviços. O desenho conecta três frentes: [observação e alertas](observability.md), [análise de débitos técnicos](technical-debt.md) e [gestão de conhecimento](knowledge.md). As [integrações com GitHub e Jira](integrations.md) ligam essas frentes ao dia a dia do cliente.
 
 A Station é a porta de entrada **para quem contribui com a Pitaiya**. Ela guarda contexto de produto, decisões entre repos e orientações para o harness. A gestão de conhecimento é uma capacidade **do produto para quem usa a Pitaiya**. Consulte o [handoff da Station](../handoff/README.md) para entender onde registrar cada tipo de informação.
 
-O [catálogo](../workspace.yaml) aponta para os repos. Os scaffolds registram as stacks inicializadas. Consultas a `service.yaml`, quando disponível, e ao código confirmam a situação técnica atual. As notas de domínio distinguem os papéis desenhados do que já existe.
+## O que o cliente recebe
 
-O histórico da concepção ajuda a entender as motivações. Para nomes, stacks e limites dos componentes, use o desenho mais recente e os repos atuais. A infraestrutura de deploy, o licenciamento e o empacotamento por módulo ainda precisam ser decididos.
+O cliente roda dois componentes no próprio ambiente e mantém arquivos de contexto no próprio repositório:
+
+- o **`observer`**, uma imagem no cluster dele, que monitora os serviços e envia os sinais para fora;
+- o **`parrot`**, o CLI e a imagem dos scanners, que roda na CI dele e analisa o repositório;
+- os **arquivos de contexto** (`.parrot`, `service.yaml` e documentos Markdown com frontmatter), gerados pelo produto e editáveis pelo cliente. Veja [conhecimento](knowledge.md) e [o parrot e a configuração](parrot.md).
+
+O resto roda do lado da Pitaiya. O cliente não precisa instalar nada além desses componentes.
+
+## Como as peças se encaixam
+
+- Os sinais do observer chegam a um gateway, que guarda métricas e publica eventos numa fila. Um worker encaminha alertas, o diagnóstico os analisa e o `ms-auto-fixer` pode propor correções abrindo Pull Requests.
+- Os scanners do `parrot` detectam débitos técnicos na CI e entregam achados padronizados ao `ms-debt-manager`, que registra os débitos e alimenta o CRUD da interface web.
+- O `ms-context-manager` cuida da documentação e do contexto dos repos e mantém o grafo de relações entre serviços. O `desktop-app` mostra esse grafo.
+- A **criticidade** de cada serviço, declarada pelo usuário ou inferida pelo sistema, pesa na priorização, principalmente nos alertas e também nos débitos.
+- Um ponto único de integração com o GitHub (e depois o Jira) evita que cada serviço guarde as próprias credenciais. Veja [integrações](integrations.md).
+
+## O que existe e o que está desenhado
+
+| Componente | Papel | Estado |
+| --- | --- | --- |
+| `observer` | Observação no cluster do cliente | Repo existe, scaffold Go |
+| `ms-provider` | Distribui o observer e gere certificados | Repo existe, scaffold Go |
+| `ms-vigilant` | Gateway que recebe do observer, guarda métricas em bucket e publica na fila | Desenhado, sem repo |
+| `worker-alert-broker` | Consome a fila e encaminha alertas | Repo existe, scaffold Elixir |
+| `ms-diagnostics` | Análise e diagnóstico de alertas | Repo existe, scaffold Python |
+| `ms-auto-fixer` | Sugere correções e abre PRs | Repo existe, scaffold Python |
+| `parrot` | Núcleo, CLI e imagem dos scanners | Repo existe, núcleo funcional |
+| `gem-debt-scanner` | Scanner de débitos, plugin do `parrot` | Repo existe, com dois checks |
+| Scanner de criticidade | Infere criticidade de sinais estáticos do repo | Desenhado, sem repo. Nome provisório, seguirá o prefixo `gem-` |
+| `ms-debt-manager` | Registra débitos e sustenta o CRUD | Repo existe, scaffold Go |
+| `ms-database-scanner` | Verificação de bancos relacionais | Repo existe. Escopo próprio, fora da família `parrot` |
+| `ms-context-manager` | Documentação, contexto e grafo de serviços | Repo existe, scaffold Go |
+| `sdk-writer` | SDK em Ruby para criar os arquivos de contexto de forma padronizada | Desenhado, sem repo |
+| `desktop-app` | Visualização em grafos | Repo existe, scaffold Electron |
+| `web-app` | Integrações, configurações e CRUD de débitos | Repo existe, scaffold React |
+| `worker-integrations` | Ponto único de integração com GitHub e Jira | Desenhado, sem repo |
+| `contracts` | Contratos compartilhados | Repo existe, ainda vazio |
+| `ms-automation` | No catálogo, papel não registrado nestas notas | Repo existe |
+
+O [catálogo](../workspace.yaml) lista só repos que existem. Os componentes desenhados entram nele quando o repo for criado.
+
+## Decisões entre repos
+
+- Os **contratos** compartilhados (formato do achado, schema da configuração, layout do armazenamento de métricas, comandos de integração) vivem em `contracts`. Enquanto ele não os recebe, o formato fica no código dos repos produtores.
+- O `ms-debt-manager` trata **só de débitos técnicos**. O cruzamento de scan e métricas acontece fora dos scanners.
+- Os scanners **nunca escrevem no repositório do cliente**. O `ms-context-manager`, via `sdk-writer`, é o único escritor dos arquivos de contexto e entrega as mudanças por Pull Request.
+- O `observer` é tratado como código público. A segurança vem das credenciais do cliente, não de esconder o código.
+- Os repos de scanners seguem o prefixo `gem-` e são carregados pelo `parrot`.
+
+## Em aberto
+
+A infraestrutura de deploy, o licenciamento e o empacotamento por módulo ainda precisam ser decididos. Seguem também em aberto o formato dos eventos, a persistência de cada serviço, o nome e o dono dos componentes desenhados e os contratos em `contracts`. Para nomes, stacks e limites dos componentes, use o desenho mais recente e os repos atuais. O `service.yaml` de cada repo e o código confirmam a situação técnica.

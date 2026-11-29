@@ -9,7 +9,7 @@ Use o mesmo ambiente Python com PyYAML do localizador. A consulta retorna um obj
 ```sh
 python scripts/context.py
 python scripts/context.py --general
-python scripts/context.py --repo observer --repo ms-debt-scanner
+python scripts/context.py --repo observer --repo gem-debt-scanner
 ```
 
 Sem filtro, a consulta lista todas as notas. `--general` seleciona notas sem repos associados. Repetir `--repo` seleciona notas relacionadas a pelo menos um dos IDs informados. O [índice de contexto](context/index.md) explica como escrever o frontmatter.
