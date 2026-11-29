@@ -13,7 +13,7 @@ O `parrot` é o **núcleo** dos scanners da Pitaiya: um CLI em Ruby e a **única
 ## Papéis
 
 - O **`parrot` orquestra**: lê a configuração, lista os arquivos rastreados, roda os scanners escolhidos, valida e completa os achados e monta um relatório único. Não detecta nada.
-- O **scanner detecta**: devolve achados crus. Hoje existe o `gem-debt-scanner`. O scanner de criticidade seguirá o mesmo modelo.
+- O **scanner detecta**: devolve achados crus. Hoje existe o `gem-debt-scanner`. A criticidade em alertas fica **fora** do `parrot`: veja [observação e alertas](observability.md).
 - **Sem dependência de código** entre o `parrot` e os scanners. A fronteira é uma convenção de arquivo e o formato do achado. A imagem instala o `parrot` e as gems no build.
 
 ## Contrato de um scanner
@@ -37,7 +37,6 @@ scanners:
     checks:
       - type: overdue-debt
       - type: missing-ci-workflow
-  critic:
 ```
 
 O usuário escolhe quais scanners rodam: `parrot scan --only ID...` vence; sem ele, rodam os listados em `scanners`; sem configuração, rodam todos os instalados (com um aviso). Listar um scanner sem configurações o habilita com os padrões. Um id que não está instalado é um erro.
@@ -50,4 +49,4 @@ O `parrot` lê do `service.yaml` do cliente os campos `id`, `criticality` (`low`
 
 ## Estado e pontos em aberto
 
-Já funcionam a descoberta de scanners, `parrot scan [CAMINHO] [--only ID...]` com um relatório único, a validação e completude dos achados, o envelope de PR e a comparação com o commit base (o `parrot` busca o commit base sozinho quando o checkout é raso e o lê num repositório temporário, sem escrever no repo do cliente). O `Dockerfile` e a Action existem, mas a imagem nunca foi construída de verdade. A imagem é reprodutível (o `image/Gemfile.lock` fixa cada scanner) e será publicada no Docker Hub **a cada release do GitHub** do `parrot`, com as tags `X.Y.Z` e, em release final, `X.Y`, `X` e `latest`. Faltam a entrega ao `ms-debt-manager` e os schemas em `contracts`. A convenção de nomes dos scanners (`gem-<domínio>`) vale para os próximos. Veja [débitos técnicos](technical-debt.md).
+Já funcionam a descoberta de scanners, `parrot scan [CAMINHO] [--only ID...]` com um relatório único, a validação e completude dos achados, o envelope de PR e a comparação com o commit base (o `parrot` busca o commit base sozinho quando o checkout é raso e o lê num repositório temporário, sem escrever no repo do cliente). O `Dockerfile` e a Action existem, mas a imagem nunca foi construída de verdade. A imagem é reprodutível (o `image/Gemfile.lock` fixa cada scanner) e será publicada no Docker Hub **a cada release do GitHub** do `parrot`, com as tags `X.Y.Z` e, em release final, `X.Y`, `X` e `latest`. Faltam a entrega ao `ms-debt-manager` e os schemas em `contracts`. O prefixo `gem-` nomeia uma gem Ruby de qualquer família; o scanner do `parrot` se identifica pelo arquivo `parrot/scanners/<id>.rb`, não pelo prefixo. Veja [débitos técnicos](technical-debt.md).

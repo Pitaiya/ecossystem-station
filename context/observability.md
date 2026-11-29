@@ -29,7 +29,15 @@ cluster do cliente              lado da Pitaiya
 
 ## Criticidade nos alertas
 
-A criticidade do serviço pesa principalmente aqui. Ela vem do `service.yaml` (declarada pelo usuário) ou é inferida pelo sistema, a partir do grafo de serviços e das métricas. Veja [conhecimento](knowledge.md) e [o parrot e a configuração](parrot.md).
+A criticidade do serviço pesa principalmente aqui. Ela vem do `service.yaml` (declarada pelo usuário) ou é inferida pelo sistema, a partir do grafo de serviços e das métricas. Veja [conhecimento](knowledge.md).
+
+A interpretação fica numa gem Ruby, o `gem-critic-alerts` (desenhada, ainda sem repo), usada pelo `worker-alert-broker`:
+
+1. o broker recebe o alerta e busca o grafo de serviços e as métricas do serviço e dos relacionados;
+2. entrega esses dados à gem, que só **interpreta** e devolve uma avaliação estruturada, sem I/O nem regra de negócio;
+3. o broker lê a avaliação e **decide o que acionar** pela regra de negócio.
+
+O broker é Elixir e não carrega uma gem no mesmo processo. A gem roda como um processo do SO: o broker manda uma linha de JSON e lê uma linha de JSON de volta, com um `api_version` que ele confere. Essa gem **não tem relação com o `parrot`**, que é só da CI. O formato da requisição e da avaliação ainda está em aberto e deve ir para `contracts`. A imagem do broker passa a precisar de Ruby e da gem.
 
 ## Estado e pontos em aberto
 

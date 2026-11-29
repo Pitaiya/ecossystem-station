@@ -42,7 +42,7 @@ O resto roda do lado da Pitaiya. O cliente não precisa instalar nada além dess
 | `ms-auto-fixer` | Sugere correções e abre PRs | Repo existe, scaffold Python |
 | `parrot` | Núcleo, CLI e imagem dos scanners | Repo existe, núcleo funcional |
 | `gem-debt-scanner` | Scanner de débitos, plugin do `parrot` | Repo existe, com dois checks |
-| Scanner de criticidade | Infere criticidade de sinais estáticos do repo | Desenhado, sem repo. Nome provisório, seguirá o prefixo `gem-` |
+| `gem-critic-alerts` | Gem Ruby que interpreta um alerta e os dados do serviço e dos relacionados, para o `worker-alert-broker` decidir. Não é plugin do `parrot` | Desenhado, sem repo |
 | `ms-debt-manager` | Registra débitos e sustenta o CRUD | Repo existe, scaffold Go |
 | `ms-database-scanner` | Verificação de bancos relacionais | Repo existe. Escopo próprio, fora da família `parrot` |
 | `ms-context-manager` | Documentação, contexto e grafo de serviços | Repo existe, scaffold Go |
