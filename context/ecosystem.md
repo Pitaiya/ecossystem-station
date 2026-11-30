@@ -48,7 +48,7 @@ O resto roda do lado da Pitaiya. O cliente não precisa instalar nada além dess
 | `sdk-writer` | SDK em Ruby para criar os arquivos de contexto de forma padronizada | Desenhado, sem repo |
 | `desktop-app` | Visualização em grafos | Repo existe, scaffold Electron |
 | `web-app` | Integrações, configurações e CRUD de débitos | Repo existe, scaffold React |
-| `worker-integrations` | Ponto único de integração com GitHub e Jira | Desenhado, sem repo |
+| `ms-integrations` | Ponto único de integração com GitHub e Jira: guarda credenciais, recebe webhooks e executa comandos dos outros serviços. Antes `worker-integrations` | Desenhado, sem repo |
 | `contracts` | Contratos compartilhados | Repo existe, ainda vazio |
 | `ms-automation` | No catálogo, papel não registrado nestas notas | Repo existe |
 
