@@ -26,7 +26,7 @@ Vários componentes precisam falar com o GitHub: o `ms-debt-manager` (comentári
 
 - `comment.upsert`: cria ou atualiza no lugar um comentário de PR, identificado por uma `key` (marcador oculto no corpo);
 - `check.upsert`: cria ou atualiza um Check Run por nome e sha;
-- `pull_request.open`: cria branch, commit e PR com os arquivos recebidos;
+- `pull_request.open`: cria branch, commit e PR com os arquivos recebidos, cada um a criar, alterar ou apagar (é o formato do conjunto de mudanças do [`sdk-writer`](knowledge.md));
 - `ticket.upsert` (Jira, depois): cria ou atualiza um card por `key`.
 
 **Garantias.** O mesmo `id` com o mesmo conteúdo devolve o comando existente, e com conteúdo diferente é conflito. Falhas temporárias (`5xx`, timeout, limite do GitHub) repetem com espera crescente e respeitam `Retry-After`; falhas definitivas (repositório removido, instalação suspensa, requisição inválida) falham na hora. Comandos do mesmo repositório e PR rodam em ordem. A fila é interna, no banco do serviço.

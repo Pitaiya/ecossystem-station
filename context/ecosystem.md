@@ -45,7 +45,7 @@ O resto roda do lado da Pitaiya. O cliente não precisa instalar nada além dess
 | `ms-debt-manager` | Registra débitos e sustenta o CRUD | Repo existe, scaffold Go |
 | `ms-database-scanner` | Verificação de bancos relacionais | Repo existe. Escopo próprio, fora da família `parrot` |
 | `ms-context-manager` | Documentação, contexto e grafo de serviços | Repo existe, scaffold Go |
-| `sdk-writer` | SDK em Ruby para criar os arquivos de contexto de forma padronizada | Desenhado, sem repo |
+| `sdk-writer` | Biblioteca que calcula as mudanças nos arquivos de contexto do repo do cliente, para o `ms-context-manager` aplicar. Linguagem proposta: Go | Repo existe, só o desenho |
 | `desktop-app` | Visualização em grafos | Repo existe, scaffold Electron |
 | `web-app` | Integrações, configurações e CRUD de débitos | Repo existe, scaffold React |
 | `ms-integrations` | Ponto único de integração com GitHub e Jira: guarda credenciais, recebe webhooks e executa comandos dos outros serviços. Antes `worker-integrations` | Desenhado, sem repo |
