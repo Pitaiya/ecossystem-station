@@ -29,7 +29,22 @@ cluster do cliente              lado da Pitaiya
 
 ## Criticidade nos alertas
 
-A criticidade do serviço pesa principalmente aqui. Ela vem do `service.yaml` (declarada pelo usuário) ou é inferida pelo sistema, a partir do grafo de serviços e das métricas. Veja [conhecimento](knowledge.md) e [o parrot e a configuração](parrot.md).
+A criticidade do serviço pesa principalmente aqui. Ela vem do `service.yaml` (declarada pelo usuário) ou é inferida pelo sistema, a partir do grafo de serviços e das métricas. Veja [conhecimento](knowledge.md).
+
+A interpretação é um módulo Elixir **puro** do `worker-alert-broker` (`Criticality.assess/3`), sem I/O nem regra de negócio:
+
+1. o broker recebe o alerta e busca o grafo de serviços (e, quando existirem, as métricas);
+2. o módulo devolve o **nível efetivo** e os **motivos**;
+3. o broker lê a avaliação e **decide o que acionar** pela regra de negócio.
+
+Os sinais, nesta ordem, todos determinísticos e explicáveis:
+
+- **declarada**: a `criticality` do serviço (`medium` se ele não está no grafo);
+- **raio de impacto**: quem depende do serviço o eleva. Um dependente a `h` saltos vale o próprio nível rebaixado `h` vezes, então um dependente `critical` deixa o serviço em `high` no mínimo, e a dois saltos em `medium`;
+- **cascata**: dois ou mais serviços vizinhos (até 2 saltos, nos dois sentidos) com alertas abertos elevam um nível;
+- **tipo do alerta**: `unavailable` eleva um nível.
+
+O resultado nunca fica abaixo do nível declarado nem passa de `critical`. Tráfego, duração, recorrência e estado do serviço ficam para depois e dependem do `ms-vigilant`. Isso **não tem relação com o `parrot`**, que é só da CI. A avaliação leva um `api_version`. O formato do payload ainda é rascunho e deve ir para `contracts`: o módulo `Input` é o único que o conhece.
 
 ## Estado e pontos em aberto
 

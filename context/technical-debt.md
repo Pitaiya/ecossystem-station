@@ -42,6 +42,6 @@ Dependências vulneráveis (OSV-Scanner), dependências defasadas (deps.dev, end
 - `ms-auto-fixer`: scaffold em Python e LangChain, ligado às sugestões de correção.
 - `ms-debt-manager`: scaffold em Go e Chi.
 - `ms-database-scanner`: verificação de bancos relacionais (consultas, latência, normalização). Tem escopo e dono próprios, e **não faz parte** da família `parrot`.
-- Um scanner de criticidade, desenhado e ainda sem repo, infere criticidade de sinais estáticos do repo. Veja [o parrot e a configuração](parrot.md).
+- A criticidade em alertas não é um scanner do `parrot`: é um módulo do `worker-alert-broker`. Veja [observação e alertas](observability.md).
 
 O repo `contracts` foi reservado para os contratos compartilhados. Veja a [visão do produto](ecosystem.md).

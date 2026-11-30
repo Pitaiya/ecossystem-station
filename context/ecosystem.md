@@ -37,12 +37,11 @@ O resto roda do lado da Pitaiya. O cliente não precisa instalar nada além dess
 | `observer` | Observação no cluster do cliente | Repo existe, scaffold Go |
 | `ms-provider` | Distribui o observer e gere certificados | Repo existe, scaffold Go |
 | `ms-vigilant` | Gateway que recebe do observer, guarda métricas em bucket e publica na fila | Desenhado, sem repo |
-| `worker-alert-broker` | Consome a fila e encaminha alertas | Repo existe, scaffold Elixir |
+| `worker-alert-broker` | Consome a fila, interpreta a criticidade dos alertas (módulo Elixir puro) e encaminha | Repo existe, Elixir, com o módulo de criticidade em PR |
 | `ms-diagnostics` | Análise e diagnóstico de alertas | Repo existe, scaffold Python |
 | `ms-auto-fixer` | Sugere correções e abre PRs | Repo existe, scaffold Python |
 | `parrot` | Núcleo, CLI e imagem dos scanners | Repo existe, núcleo funcional |
 | `gem-debt-scanner` | Scanner de débitos, plugin do `parrot` | Repo existe, com dois checks |
-| Scanner de criticidade | Infere criticidade de sinais estáticos do repo | Desenhado, sem repo. Nome provisório, seguirá o prefixo `gem-` |
 | `ms-debt-manager` | Registra débitos e sustenta o CRUD | Repo existe, scaffold Go |
 | `ms-database-scanner` | Verificação de bancos relacionais | Repo existe. Escopo próprio, fora da família `parrot` |
 | `ms-context-manager` | Documentação, contexto e grafo de serviços | Repo existe, scaffold Go |
