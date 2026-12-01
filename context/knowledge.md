@@ -10,13 +10,12 @@ repos: [ms-context-manager, desktop-app, web-app, parrot, sdk-writer]
 
 O `ms-context-manager` é o controle de **documentação e contexto** dos repositórios do cliente. Ele gera e mantém, **no repositório do cliente**, arquivos que descrevem os serviços:
 
-- `service.yaml`, com fatos do serviço (`id`, `criticality`, `dependencies` e outros), preenchido também com resultados de scans;
-- `.parrot`, a configuração dos scanners (ver [o parrot e a configuração](parrot.md));
+- `service.yaml`, com fatos estáveis do serviço (`id`, `criticality`, `dependencies` e outros). O resultado de cada scan **não** vai para ele (veja [débitos técnicos](technical-debt.md));
 - documentos Markdown com frontmatter YAML (metadados) que ajudam, por exemplo, na análise de alertas.
 
 ## Escritor único
 
-Os scanners nunca escrevem no repositório do cliente. O `ms-context-manager`, por meio do **`sdk-writer`**, é o único escritor desses arquivos e entrega as mudanças por Pull Request, pelo [`ms-integrations`](integrations.md). O `sdk-writer` é uma **biblioteca** (repo criado, só com o desenho, linguagem proposta Go) que entrega os métodos de escrita: ela recebe a árvore do repo, aplica as mudanças em memória e devolve um conjunto de mudanças (arquivos a criar, alterar ou apagar). Ela não grava no disco nem fala com o GitHub: quem a usa aplica o resultado. Preserva comentários e texto humano, não sobrescreve campos declarados pelo usuário sem pedido explícito, é idempotente e versionada por `schema_version`. O `desktop-app` não a importa: ele passa pelo `ms-context-manager`, e o `parrot` só lê e valida. O **formato** dos arquivos deve ficar em `contracts`, e o SDK o implementa.
+Os scanners nunca escrevem no repositório do cliente. O `ms-context-manager`, por meio do **`sdk-writer`**, é o único escritor desses arquivos e entrega as mudanças por Pull Request, pelo [`ms-integrations`](integrations.md). O `sdk-writer` é uma **biblioteca** em **Go** (repo criado, só com o desenho) que entrega os métodos de escrita: ela recebe a árvore do repo, aplica as mudanças em memória e devolve um conjunto de mudanças (arquivos a criar, alterar ou apagar). Ela não grava no disco nem fala com o GitHub: quem a usa aplica o resultado. Preserva comentários e texto humano, não sobrescreve campos declarados pelo usuário sem pedido explícito, é idempotente e versionada por `schema_version`. O `desktop-app`, em TypeScript, não a importa: para o que a Pitaiya escreve no repo do cliente ele passa pelo `ms-context-manager`, e para editar uma cópia **local** chama o binário `sdk-writer`, empacotado no app (quem decide commitar é a pessoa). O `ms-context-manager` segue como único escritor **automatizado**. O `parrot` só lê e valida. O `.parrot`, a configuração dos scanners (veja [o parrot e a configuração](parrot.md)), é gerado pelo próprio `parrot` e fica fora do SDK. O **formato** dos arquivos deve ficar em `contracts`, e o SDK o implementa.
 
 ## Grafo de serviços e criticidade
 
