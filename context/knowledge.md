@@ -3,20 +3,23 @@ id: knowledge
 title: Conhecimento e interfaces
 type: domain
 tags: [knowledge, context, interfaces, criticality]
-repos: [ms-context-manager, desktop-app, web-app, parrot]
+repos: [ms-context-manager, desktop-app, web-app, parrot, sdk-writer]
 ---
 
 # Conhecimento e interfaces
 
 O `ms-context-manager` é o controle de **documentação e contexto** dos repositórios do cliente. Ele gera e mantém, **no repositório do cliente**, arquivos que descrevem os serviços:
 
-- `service.yaml`, com fatos do serviço (`id`, `criticality`, `dependencies` e outros), preenchido também com resultados de scans;
-- `.parrot`, a configuração dos scanners (ver [o parrot e a configuração](parrot.md));
+- `service.yaml`, com fatos estáveis do serviço (`id`, `criticality`, `dependencies` e outros). O resultado de cada scan **não** vai para ele (veja [débitos técnicos](technical-debt.md));
 - documentos Markdown com frontmatter YAML (metadados) que ajudam, por exemplo, na análise de alertas.
 
 ## Escritor único
 
-Os scanners nunca escrevem no repositório do cliente. O `ms-context-manager`, por meio do **`sdk-writer`** (SDK em Ruby, desenhado e ainda sem repo), é o único escritor desses arquivos e entrega as mudanças por Pull Request. O `sdk-writer` existe para padronizar a criação. O `desktop-app` e o `ms-context-manager` são os componentes que lidam com os arquivos, e como são Go e TypeScript, o uso de um SDK Ruby por eles ainda precisa ser decidido. O **formato** dos arquivos deve ficar em `contracts`, e o SDK o implementa.
+Os scanners nunca escrevem no repositório do cliente. O `ms-context-manager`, por meio do **`sdk-writer`**, é o único escritor desses arquivos e entrega as mudanças por Pull Request, pelo [`ms-integrations`](integrations.md). O `sdk-writer` é uma **biblioteca** em **Go** (repo criado, só com o desenho) que entrega os métodos de escrita: ela recebe a árvore do repo, aplica as mudanças em memória e devolve um conjunto de mudanças (arquivos a criar, alterar ou apagar). Ela não grava no disco nem fala com o GitHub: quem a usa aplica o resultado. Preserva comentários e texto humano, não sobrescreve campos declarados pelo usuário sem pedido explícito, é idempotente e versionada por `schema_version`. O `desktop-app`, em TypeScript, não a importa: para o que a Pitaiya escreve no repo do cliente ele passa pelo `ms-context-manager`, e para editar uma cópia **local** chama o binário `sdk-writer`, empacotado no app (quem decide commitar é a pessoa). O `ms-context-manager` segue como único escritor **automatizado**. O `parrot` só lê e valida. O `.parrot`, a configuração dos scanners (veja [o parrot e a configuração](parrot.md)), é gerado pelo próprio `parrot` e fica fora do SDK. O **formato** dos arquivos deve ficar em `contracts`, e o SDK o implementa.
+
+## Documentos de contexto
+
+Os documentos Markdown ficam na pasta que o usuário declara em `context.docs_dir` no `service.yaml` (padrão `docs/`; se o campo faltar, o SDK usa `docs/` e avisa). Um `.md` só conta se o frontmatter tiver `id` e `type`. Os tipos iniciais são `service` (visão do serviço), `runbook` (com a lista `alerts` dos alertas que atende) e `interface` (ligada a uma entrada de `interfaces` do `service.yaml` e, opcionalmente, ao arquivo da spec). Todos têm `service` obrigatório e podem ter `tags`, `owners` e `status`. As relações do grafo vão em `links`, um mapa por tipo (`documents`, `depends_on`, `affects`) com ids de alvo; um documento de outro repo se escreve `servico:documento`. No MVP o corpo é só humano. O formato completo está em `docs/frontmatter.md` do repo `sdk-writer`.
 
 ## Grafo de serviços e criticidade
 

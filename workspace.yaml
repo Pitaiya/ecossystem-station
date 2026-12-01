@@ -11,5 +11,6 @@ repositories:
   ms-provider: https://github.com/Pitaiya/ms-provider.git
   observer: https://github.com/Pitaiya/observer.git
   parrot: https://github.com/Pitaiya/parrot.git
+  sdk-writer: https://github.com/Pitaiya/sdk-writer.git
   web-app: https://github.com/Pitaiya/web-app.git
   worker-alert-broker: https://github.com/Pitaiya/worker-alert-broker.git

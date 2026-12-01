@@ -29,6 +29,15 @@ O comentário no PR e o bloqueio de merge são feitos **do lado do servidor**, p
 
 O scanner entrega os achados ao `ms-debt-manager` por HTTP, autenticado pela chave de API do cliente e pela identidade do repositório fornecida pela CI. Sem conexão (por exemplo, em PRs de fork, que não recebem secrets), o scan grava o relatório e usa o resumo do job. O `ms-debt-manager` recebe o estado completo a cada scan e decide o que é novo ou resolvido.
 
+## Onde ficam os resultados dos scans
+
+A proposta, a confirmar com o dono do `ms-debt-manager`, separa dois armazenamentos:
+
+- O **relatório bruto** de cada execução vai para um **bucket** (a ideia é Cloudflare R2) com **expiração** por prefixo, por exemplo prefixos separados para PRs (vida curta) e para a branch padrão (mais longa). Serve para prévia de PR, auditoria e reprocessamento. O `parrot` não recebe credencial do bucket: quem grava é o `ms-debt-manager`.
+- O **estado dos débitos** (achados normalizados, `fingerprint`, situação, histórico, débitos aceitos) fica no banco do manager e **não expira**. Um bucket com expiração não serve a isso, porque o débito precisa de consulta e de ciclo de vida.
+
+Os relatórios têm caminhos e trechos do repo do cliente, então são dado do cliente: o bucket é privado e a expiração também reduz a retenção. Nada disso vai para o `service.yaml`, que guarda só fatos estáveis. Os prazos, o layout das chaves e o contrato ficam em aberto e devem ir para `contracts`.
+
 ## Prioridade
 
 O scanner não calcula prioridade. Ele só copia a criticidade declarada e as dependências diretas do serviço para cada achado. A priorização real considera a criticidade (declarada ou inferida), o grafo de relações entre serviços (mantido pelo `ms-context-manager`) e as métricas de produção (do gateway de [observação](observability.md)). A criação de um card no Jira a partir de um débito já leva a criticidade.
