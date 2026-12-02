@@ -23,6 +23,7 @@ Se o formato já tem schema, ele é a fonte da verdade: o código se ajusta ao s
 | `observer-batch` (métricas e alertas) | `observer` | `ms-vigilant` |
 | `enrollment-request`, `renewal-request` | `observer` | `ms-provider` |
 | `credentials-response` | `ms-provider` | `observer` |
+| `request-signature` (cabeçalhos) | `observer` | `ms-provider`, `ms-vigilant` |
 
 Esta tabela deve ser atualizada junto com o README do `contracts` quando um schema entrar.
 

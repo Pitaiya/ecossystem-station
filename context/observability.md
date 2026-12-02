@@ -19,8 +19,8 @@ cluster do cliente              lado da Pitaiya
                                                                                          (abre PRs)
 ```
 
-- O `observer` roda no **cluster do cliente** e monitora os serviços de lá. Ele **envia** os dados para fora (push), em vez de a Pitaiya entrar no cluster. Como roda no ambiente do cliente, seu código é tratado como **público**: ele é um esqueleto que só fala com as APIs da Pitaiya. A identidade e a autorização vêm do certificado e da chave de API do cliente, ambos secretos.
-- O `ms-provider` distribui o observer e gere os certificados.
+- O `observer` roda no **cluster do cliente** e monitora os serviços de lá. Ele **envia** os dados para fora (push), em vez de a Pitaiya entrar no cluster. Como roda no ambiente do cliente, seu código é tratado como **público**: ele é um esqueleto que só fala com as APIs da Pitaiya. A identidade e a autorização vêm do certificado e da chave de API do cliente, ambos secretos. O `observer` **detecta alertas e coleta métricas**.
+- O `ms-provider` distribui o observer e concentra tudo que é autenticação: empresas, certificados, chaves de API e revogação. O observer **assina cada requisição** com a chave do certificado. Não há mTLS, porque o Render e a Cloudflare encerram o TLS antes da aplicação. Os formatos estão em `contracts`.
 - O **gateway** (`ms-vigilant`, desenhado, ainda sem repo) é o único que conversa com o observer. Ele guarda as métricas em **bucket**, organizadas por empresa, projeto, serviço e data, e publica eventos na **fila**. Os demais serviços consomem o bucket e a fila, e nenhum deles conversa com o observer.
 - O `worker-alert-broker` consome a fila e encaminha os alertas.
 - O `ms-diagnostics` analisa os alertas. O diagnóstico também pode alimentar o fluxo de [débitos técnicos](technical-debt.md).
@@ -50,7 +50,7 @@ O resultado nunca fica abaixo do nível declarado nem passa de `critical`. Tráf
 
 As bases atuais são scaffolds: `observer` e `ms-provider` em Go, `worker-alert-broker` em Elixir e `ms-diagnostics` em Python, FastAPI e LangChain. Seguem em aberto:
 
-- o formato dos eventos e das métricas, que deve ir para `contracts`;
+- confirmar os campos dos eventos e das métricas, já propostos em `contracts` (`observer-batch`);
 - o formato dos objetos do bucket e a persistência dos demais serviços;
-- o desenho da autenticação do observer (certificado emitido pelo `ms-provider` e chave de API) em detalhe;
+- o banco do `ms-provider`, quem cadastra as empresas, os limites do plano e como o `ms-vigilant` verifica as requisições;
 - a divisão exata entre processos e os destinos de deploy.
