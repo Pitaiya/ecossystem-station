@@ -49,14 +49,14 @@ O resto roda do lado da Pitaiya. O cliente não precisa instalar nada além dess
 | `desktop-app` | Visualização em grafos | Repo existe, scaffold Electron |
 | `web-app` | Integrações, configurações e CRUD de débitos | Repo existe, scaffold React |
 | `ms-integrations` | Ponto único de integração com GitHub e Jira: guarda credenciais, recebe webhooks e executa comandos dos outros serviços. Antes `worker-integrations` | Desenhado, sem repo |
-| `contracts` | Contratos compartilhados | Repo existe, ainda vazio |
+| `contracts` | Contratos compartilhados | Schemas de `service.yaml`, documentos de contexto e relatório de scan, com exemplos e CI |
 | `ms-automation` | No catálogo, papel não registrado nestas notas | Repo existe |
 
 O [catálogo](../workspace.yaml) lista só repos que existem. Os componentes desenhados entram nele quando o repo for criado.
 
 ## Decisões entre repos
 
-- Os **contratos** compartilhados (formato do achado, schema da configuração, layout do armazenamento de métricas, comandos de integração) vivem em `contracts`. Enquanto ele não os recebe, o formato fica no código dos repos produtores.
+- Os **contratos** compartilhados (formato do achado, schema da configuração, layout do armazenamento de métricas, comandos de integração) vivem em `contracts`, como JSON Schema com exemplos válidos e inválidos. Já existem `service.yaml`, o frontmatter dos documentos de contexto e o relatório de scan (com campos ainda propostos). O restante ainda fica no código dos repos produtores. Antes de criar ou mudar um formato compartilhado, siga o [handoff de contratos](../handoff/contracts.md).
 - O `ms-debt-manager` trata **só de débitos técnicos**. O cruzamento de scan e métricas acontece fora dos scanners.
 - Os scanners **nunca escrevem no repositório do cliente**. O `ms-context-manager`, via `sdk-writer`, é o único escritor dos arquivos de contexto e entrega as mudanças por Pull Request.
 - O `observer` é tratado como código público. A segurança vem das credenciais do cliente, não de esconder o código.
