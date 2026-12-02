@@ -42,10 +42,10 @@ O resto roda do lado da Pitaiya. O cliente não precisa instalar nada além dess
 | `ms-auto-fixer` | Sugere correções e abre PRs | Repo existe, scaffold Python |
 | `parrot` | Núcleo, CLI e imagem dos scanners | Repo existe, núcleo funcional |
 | `gem-debt-scanner` | Scanner de débitos, plugin do `parrot` | Repo existe, com dois checks |
-| `ms-debt-manager` | Registra débitos e sustenta o CRUD | Repo existe, scaffold Go |
+| `ms-debt-manager` | Registra débitos e sustenta o CRUD | Repo existe, scaffold Go. Stack decidida: Go, Chi e PostgreSQL ([stack](stack-managers.md)) |
 | `ms-database-scanner` | Verificação de bancos relacionais | Repo existe. Escopo próprio, fora da família `parrot` |
-| `ms-context-manager` | Documentação, contexto e grafo de serviços | Repo existe, scaffold Go |
-| `sdk-writer` | Biblioteca que calcula as mudanças nos arquivos de contexto do repo do cliente, para o `ms-context-manager` aplicar. Linguagem proposta: Go | Repo existe, em implementação: já lê, edita e cria o `service.yaml` e os documentos de contexto |
+| `ms-context-manager` | Documentação, contexto e grafo de serviços | Repo existe, scaffold Go. Stack decidida: Go, Chi e PostgreSQL ([stack](stack-managers.md)) |
+| `sdk-writer` | Biblioteca que calcula as mudanças nos arquivos de contexto do repo do cliente, para o `ms-context-manager` aplicar. Linguagem: Go (decidida, veja a [stack](stack-managers.md)) | Repo existe, em implementação: já lê, edita e cria o `service.yaml` e os documentos de contexto |
 | `desktop-app` | Visualização em grafos | Repo existe, scaffold Electron |
 | `web-app` | Integrações, configurações e CRUD de débitos | Repo existe, scaffold React |
 | `ms-integrations` | Ponto único de integração com GitHub e Jira: guarda credenciais, recebe webhooks e executa comandos dos outros serviços. Antes `worker-integrations` | Desenhado, sem repo |
@@ -61,7 +61,8 @@ O [catálogo](../workspace.yaml) lista só repos que existem. Os componentes des
 - Os scanners **nunca escrevem no repositório do cliente**. O `ms-context-manager`, via `sdk-writer`, é o único escritor dos arquivos de contexto e entrega as mudanças por Pull Request.
 - O `observer` é tratado como código público. A segurança vem das credenciais do cliente, não de esconder o código.
 - Os repos de scanners seguem o prefixo `gem-` e são carregados pelo `parrot`.
+- O `sdk-writer`, o `ms-context-manager` e o `ms-debt-manager` usam Go e, os dois serviços, Chi e PostgreSQL, com um banco por serviço. Um serviço não acessa o banco do outro. Veja a [stack](stack-managers.md).
 
 ## Em aberto
 
-A infraestrutura de deploy, o licenciamento e o empacotamento por módulo ainda precisam ser decididos. Seguem também em aberto o formato dos eventos, a persistência de cada serviço, o nome e o dono dos componentes desenhados e os contratos em `contracts`. Para nomes, stacks e limites dos componentes, use o desenho mais recente e os repos atuais. O `service.yaml` de cada repo e o código confirmam a situação técnica.
+A infraestrutura de deploy, o licenciamento e o empacotamento por módulo ainda precisam ser decididos. Seguem também em aberto o formato dos eventos, a persistência dos demais serviços (a stack do `ms-context-manager` e do `ms-debt-manager` já está decidida), o nome e o dono dos componentes desenhados e os contratos em `contracts`. Para nomes, stacks e limites dos componentes, use o desenho mais recente e os repos atuais. O `service.yaml` de cada repo e o código confirmam a situação técnica.
