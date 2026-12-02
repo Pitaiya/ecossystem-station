@@ -20,6 +20,9 @@ Se o formato já tem schema, ele é a fonte da verdade: o código se ajusta ao s
 | `service-manifest` (`service.yaml`) | `sdk-writer` | todos os repos, `parrot` |
 | `context-document` (frontmatter) | `sdk-writer` | `ms-context-manager`, `desktop-app` |
 | `scan-report` (envelope e findings) | `parrot` | `ms-debt-manager` |
+| `observer-batch` (métricas e alertas) | `observer` | `ms-vigilant` |
+| `enrollment-request`, `renewal-request` | `observer` | `ms-provider` |
+| `credentials-response` | `ms-provider` | `observer` |
 
 Esta tabela deve ser atualizada junto com o README do `contracts` quando um schema entrar.
 
