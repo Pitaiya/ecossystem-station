@@ -52,5 +52,5 @@ As bases atuais são scaffolds: `observer` e `ms-provider` em Go, `worker-alert-
 
 - confirmar os campos dos eventos e das métricas, já propostos em `contracts` (`observer-batch`);
 - o formato dos objetos do bucket e a persistência dos demais serviços;
-- o banco do `ms-provider`, quem cadastra as empresas, os limites do plano e como o `ms-vigilant` verifica as requisições;
+- onde hospedar o `ms-provider` e o banco dele, quem cadastra as empresas, os limites do plano e como o `ms-vigilant` verifica as requisições;
 - a divisão exata entre processos e os destinos de deploy.

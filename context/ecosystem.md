@@ -35,7 +35,7 @@ O resto roda do lado da Pitaiya. O cliente não precisa instalar nada além dess
 | Componente | Papel | Estado |
 | --- | --- | --- |
 | `observer` | Observação no cluster do cliente | Repo existe, scaffold Go |
-| `ms-provider` | Distribui o observer e gere certificados e chaves de API | Primeira versão em PR, sem banco |
+| `ms-provider` | Distribui o observer e gere certificados e chaves de API | Primeira versão em PR, com PostgreSQL, sem deploy |
 | `ms-vigilant` | Gateway que recebe do observer, guarda métricas em bucket e publica na fila | Desenhado, sem repo |
 | `worker-alert-broker` | Consome a fila, interpreta a criticidade dos alertas (módulo Elixir puro) e encaminha | Repo existe, Elixir, com o módulo de criticidade em PR |
 | `ms-diagnostics` | Análise e diagnóstico de alertas | Repo existe, scaffold Python |
