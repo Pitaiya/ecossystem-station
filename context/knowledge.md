@@ -31,4 +31,4 @@ Cada serviço pode ter uma **criticidade** (`low`, `medium`, `high` ou `critical
 
 O `desktop-app` lê documentos e trabalha com repos locais, mostrando relações. O `web-app` cobre integrações, configurações e o CRUD de débitos acessíveis pelo navegador.
 
-As bases atuais são Go e Chi para o `ms-context-manager`, Electron, React e TypeScript para o desktop e React e TypeScript para a web. O formato final, o armazenamento e os contratos do contexto do cliente ainda precisam ser definidos. O frontmatter desta Station serve à navegação de contribuidores e seus agentes. Veja a [visão do produto](ecosystem.md).
+As bases atuais são Go e Chi para o `ms-context-manager`, com PostgreSQL para o que o serviço guarda (veja a [stack](stack-managers.md)), Electron, React e TypeScript para o desktop e React e TypeScript para a web. O formato final e os contratos do contexto do cliente ainda precisam ser definidos. O frontmatter desta Station serve à navegação de contribuidores e seus agentes. Veja a [visão do produto](ecosystem.md).

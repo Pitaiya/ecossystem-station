@@ -31,10 +31,10 @@ O scanner entrega os achados ao `ms-debt-manager` por HTTP, autenticado pela cha
 
 ## Onde ficam os resultados dos scans
 
-A proposta, a confirmar com o dono do `ms-debt-manager`, separa dois armazenamentos:
+A decisão, confirmada pelo responsável pelo `ms-debt-manager` na [ADR-0002](https://pitaiya.atlassian.net/wiki/x/BYAd), separa dois armazenamentos:
 
-- O **relatório bruto** de cada execução vai para um **bucket** (a ideia é Cloudflare R2) com **expiração** por prefixo, por exemplo prefixos separados para PRs (vida curta) e para a branch padrão (mais longa). Serve para prévia de PR, auditoria e reprocessamento. O `parrot` não recebe credencial do bucket: quem grava é o `ms-debt-manager`.
-- O **estado dos débitos** (achados normalizados, `fingerprint`, situação, histórico, débitos aceitos) fica no banco do manager e **não expira**. Um bucket com expiração não serve a isso, porque o débito precisa de consulta e de ciclo de vida.
+- O **relatório bruto** de cada execução vai para um **bucket** (Cloudflare R2, com o código escrito contra a API do S3) com **expiração** por prefixo, por exemplo prefixos separados para PRs (vida curta) e para a branch padrão (mais longa). Falta verificar que o R2 suporta a expiração por prefixo. Serve para prévia de PR, auditoria e reprocessamento. O `parrot` não recebe credencial do bucket: quem grava é o `ms-debt-manager`.
+- O **estado dos débitos** (achados normalizados, `fingerprint`, situação, histórico, débitos aceitos) fica no banco do manager (PostgreSQL) e **não expira**. Um bucket com expiração não serve a isso, porque o débito precisa de consulta e de ciclo de vida.
 
 Os relatórios têm caminhos e trechos do repo do cliente, então são dado do cliente: o bucket é privado e a expiração também reduz a retenção. Nada disso vai para o `service.yaml`, que guarda só fatos estáveis. Os prazos, o layout das chaves e o contrato ficam em aberto e devem ir para `contracts`.
 
@@ -49,7 +49,7 @@ Dependências vulneráveis (OSV-Scanner), dependências defasadas (deps.dev, end
 ## Outros componentes
 
 - `ms-auto-fixer`: scaffold em Python e LangChain, ligado às sugestões de correção.
-- `ms-debt-manager`: scaffold em Go e Chi.
+- `ms-debt-manager`: scaffold em Go e Chi, com PostgreSQL (`pgx`, `sqlc` e goose) e R2 para os relatórios. Veja a [stack](stack-managers.md).
 - `ms-database-scanner`: verificação de bancos relacionais (consultas, latência, normalização). Tem escopo e dono próprios, e **não faz parte** da família `parrot`.
 - A criticidade em alertas não é um scanner do `parrot`: é um módulo do `worker-alert-broker`. Veja [observação e alertas](observability.md).
 
