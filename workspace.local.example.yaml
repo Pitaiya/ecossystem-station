@@ -1,3 +1,8 @@
+# Quem está trabalhando nesta máquina. Preencha os três campos.
+contributor:
+  name: ""
+  github: ""
+  atlassian: "" # nome do seu usuário no Atlassian
 search_roots:
   - /absolute/path/to/development
 paths:

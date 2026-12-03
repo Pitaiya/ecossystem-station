@@ -65,4 +65,4 @@ O [catálogo](../workspace.yaml) lista só repos que existem. Os componentes des
 
 ## Em aberto
 
-A infraestrutura de deploy, o licenciamento e o empacotamento por módulo ainda precisam ser decididos. Seguem também em aberto o formato dos eventos, a persistência dos demais serviços (a stack do `ms-context-manager` e do `ms-debt-manager` já está decidida), o nome e o dono dos componentes desenhados e os contratos em `contracts`. Para nomes, stacks e limites dos componentes, use o desenho mais recente e os repos atuais. O `service.yaml` de cada repo e o código confirmam a situação técnica.
+O deploy usa [Render e Cloudflare](tooling.md), mas o destino de cada serviço, o licenciamento e o empacotamento por módulo ainda precisam ser decididos. Seguem também em aberto o formato dos eventos, a persistência dos demais serviços (a stack do `ms-context-manager` e do `ms-debt-manager` já está decidida), o nome e o dono dos componentes desenhados e os contratos em `contracts`. Para nomes, stacks e limites dos componentes, use o desenho mais recente e os repos atuais. O `service.yaml` de cada repo e o código confirmam a situação técnica.
