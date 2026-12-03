@@ -1,7 +1,8 @@
 # Handoff institucional
 
-A Pitaiya organiza suas aplicações, serviços e contratos em repositórios independentes. A Station reúne as orientações de contribuição e o contexto que conecta esses repositórios. Cada pessoa escolhe como especificar e conduzir sua tarefa.
+A Pitaiya organiza suas aplicações, serviços e contratos em repositórios independentes. A Station reúne as orientações de contribuição e o contexto que conecta esses repositórios. Cada pessoa escolhe como especificar e conduzir sua tarefa, dentro do fluxo de mudanças: task no Jira, ADR quando couber e um Pull Request por task em cada repo.
 
+- Antes de alterar algo, siga [começar uma tarefa](task.md) e a [verificação de ambiente](environment.md).
 - Consulte as [convenções de contribuição](../README.md#convenções-de-contribuição) para os padrões recomendados de branches e commits.
 - Use o padrão do template para `AGENTS.md`. Registre particularidades no handoff do repo.
 - Ao encerrar cada tarefa, confira se o contexto ficou atualizado. Registre mudanças duráveis de um serviço em `docs/` no próprio repo. Atualize `service.yaml` se os metadados técnicos mudarem. Atualize [o contexto da Station](../context/index.md) quando a tarefa alterar o produto ou relações entre repos.

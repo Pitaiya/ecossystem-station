@@ -26,6 +26,6 @@ No plano GitHub Free da organização, aplique o ruleset nos repos públicos. No
 
 - O [template universal](https://github.com/Pitaiya/.github/blob/main/pull_request_template.md) vem de `Pitaiya/.github`. Deixe o repo herdar esse arquivo. Uma cópia local tem precedência e só faz sentido quando a equipe decide por uma exceção.
 - Configure a CI da stack para Pull Requests. Confira os nomes e resultados dos jobs antes de torná-los obrigatórios. Quando o check estiver funcionando e o plano permitir, exija o check e a atualização em relação à base antes do merge.
-- Siga o [fluxo de entrega](submission.md) para sincronizar a branch, commitar, publicar e abrir Pull Request. Deploy ainda não foi definido na Pitaiya.
+- Siga o [fluxo de entrega](submission.md) para sincronizar a branch, commitar, publicar e abrir Pull Request. O deploy usa Render e Cloudflare; o destino de cada serviço e os gatilhos ainda não foram definidos.
 
 Revise essas configurações no próprio repo após a criação. Criar pelo template fornece arquivos iniciais; as configurações e o ruleset devem ser conferidos no GitHub em cada repo novo.
