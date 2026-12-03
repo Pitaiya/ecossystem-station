@@ -26,7 +26,7 @@ O resto roda do lado da Pitaiya. O cliente não precisa instalar nada além dess
 
 - Os sinais do observer chegam a um gateway, que guarda métricas e publica eventos numa fila. Um worker encaminha alertas, o diagnóstico os analisa e o `ms-auto-fixer` pode propor correções abrindo Pull Requests.
 - Os scanners do `parrot` detectam débitos técnicos na CI e entregam achados padronizados ao `ms-debt-manager`, que registra os débitos e alimenta o CRUD da interface web.
-- O `ms-context-manager` cuida da documentação e do contexto dos repos e mantém o grafo de relações entre serviços. O `desktop-app` mostra esse grafo.
+- O `ms-context-manager` cuida da documentação e do contexto dos repos e mantém o grafo de relações entre serviços. O app desktop do `twig` mostra esse grafo.
 - A **criticidade** de cada serviço, declarada pelo usuário ou inferida pelo sistema, pesa na priorização, principalmente nos alertas e também nos débitos.
 - Um ponto único de integração com o GitHub (e depois o Jira) evita que cada serviço guarde as próprias credenciais. Veja [integrações](integrations.md).
 
@@ -36,7 +36,7 @@ O resto roda do lado da Pitaiya. O cliente não precisa instalar nada além dess
 | --- | --- | --- |
 | `observer` | Observação no cluster do cliente | Repo existe, scaffold Go |
 | `ms-provider` | Distribui o observer e gere certificados e chaves de API | Primeira versão em PR, com PostgreSQL, sem deploy |
-| `ms-vigilant` | Gateway que recebe do observer, guarda métricas em bucket e publica na fila | Desenhado, sem repo |
+| `ms-vigilant` | Gateway que recebe do observer, guarda métricas em bucket e publica na fila | Repo criado, sem código |
 | `worker-alert-broker` | Consome a fila, interpreta a criticidade dos alertas (módulo Elixir puro) e encaminha | Repo existe, Elixir, com o módulo de criticidade em PR |
 | `ms-diagnostics` | Análise e diagnóstico de alertas | Repo existe, scaffold Python |
 | `ms-auto-fixer` | Sugere correções e abre PRs | Repo existe, scaffold Python |
@@ -46,8 +46,7 @@ O resto roda do lado da Pitaiya. O cliente não precisa instalar nada além dess
 | `ms-database-scanner` | Verificação de bancos relacionais | Repo existe. Escopo próprio, fora da família `parrot` |
 | `ms-context-manager` | Documentação, contexto e grafo de serviços | Repo existe, scaffold Go |
 | `sdk-writer` | Biblioteca que calcula as mudanças nos arquivos de contexto do repo do cliente, para o `ms-context-manager` aplicar. Linguagem proposta: Go | Repo existe, em implementação: já lê, edita e cria o `service.yaml` e os documentos de contexto |
-| `desktop-app` | Visualização em grafos | Repo existe, scaffold Electron |
-| `web-app` | Integrações, configurações e CRUD de débitos | Repo existe, scaffold React |
+| `twig` | Monorepo dos frontends: web (integrações, configurações e débitos) e desktop (grafo e documentação) | Desenho em PR; o código ainda é o scaffold Electron |
 | `ms-integrations` | Ponto único de integração com GitHub e Jira: guarda credenciais, recebe webhooks e executa comandos dos outros serviços. Antes `worker-integrations` | Desenhado, sem repo |
 | `contracts` | Contratos compartilhados | Schemas de `service.yaml`, documentos de contexto e relatório de scan, com exemplos e CI |
 | `ms-automation` | No catálogo, papel não registrado nestas notas | Repo existe |

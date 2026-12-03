@@ -3,7 +3,7 @@ id: knowledge
 title: Conhecimento e interfaces
 type: domain
 tags: [knowledge, context, interfaces, criticality]
-repos: [ms-context-manager, desktop-app, web-app, parrot, sdk-writer]
+repos: [ms-context-manager, twig, parrot, sdk-writer]
 ---
 
 # Conhecimento e interfaces
@@ -15,7 +15,7 @@ O `ms-context-manager` é o controle de **documentação e contexto** dos reposi
 
 ## Escritor único
 
-Os scanners nunca escrevem no repositório do cliente. O `ms-context-manager`, por meio do **`sdk-writer`**, é o único escritor desses arquivos e entrega as mudanças por Pull Request, pelo [`ms-integrations`](integrations.md). O `sdk-writer` é uma **biblioteca** em **Go** (repo criado e em implementação: já lê, edita e cria o `service.yaml` e os documentos de contexto; faltam o binário para o `desktop-app`, as migrações e remover ou mover documentos) que entrega os métodos de escrita: ela recebe a árvore do repo, aplica as mudanças em memória e devolve um conjunto de mudanças (arquivos a criar, alterar ou apagar). Ela não grava no disco nem fala com o GitHub: quem a usa aplica o resultado. Preserva comentários e texto humano, não sobrescreve campos declarados pelo usuário sem pedido explícito, é idempotente e versionada por `schema_version`. O `desktop-app`, em TypeScript, não a importa: para o que a Pitaiya escreve no repo do cliente ele passa pelo `ms-context-manager`, e para editar uma cópia **local** chama o binário `sdk-writer`, empacotado no app (quem decide commitar é a pessoa). O `ms-context-manager` segue como único escritor **automatizado**. O `parrot` só lê e valida. O `.parrot`, a configuração dos scanners (veja [o parrot e a configuração](parrot.md)), é gerado pelo próprio `parrot` e fica fora do SDK. O **formato** dos arquivos deve ficar em `contracts`, e o SDK o implementa.
+Os scanners nunca escrevem no repositório do cliente. O `ms-context-manager`, por meio do **`sdk-writer`**, é o único escritor desses arquivos e entrega as mudanças por Pull Request, pelo [`ms-integrations`](integrations.md). O `sdk-writer` é uma **biblioteca** em **Go** (repo criado e em implementação: já lê, edita e cria o `service.yaml` e os documentos de contexto; faltam o binário para o app desktop do `twig`, as migrações e remover ou mover documentos) que entrega os métodos de escrita: ela recebe a árvore do repo, aplica as mudanças em memória e devolve um conjunto de mudanças (arquivos a criar, alterar ou apagar). Ela não grava no disco nem fala com o GitHub: quem a usa aplica o resultado. Preserva comentários e texto humano, não sobrescreve campos declarados pelo usuário sem pedido explícito, é idempotente e versionada por `schema_version`. O desktop do `twig`, em TypeScript, não a usa nesta fase: ele só edita o **conteúdo** dos documentos locais, preservando o frontmatter (quem decide commitar é a pessoa). Se vier a editar metadados, será pelo binário `sdk-writer`, ainda não escrito. O `ms-context-manager` segue como único escritor **automatizado**. O `parrot` só lê e valida. O `.parrot`, a configuração dos scanners (veja [o parrot e a configuração](parrot.md)), é gerado pelo próprio `parrot` e fica fora do SDK. O **formato** dos arquivos deve ficar em `contracts`, e o SDK o implementa.
 
 ## Documentos de contexto
 
@@ -23,12 +23,12 @@ Os documentos Markdown ficam na pasta que o usuário declara em `context.docs_di
 
 ## Grafo de serviços e criticidade
 
-O `service.yaml` declara as dependências diretas de cada serviço. O `ms-context-manager` mantém o **grafo** de relações entre todos os serviços do cliente, o que um repo isolado não consegue ver. O `desktop-app` apresenta documentos, repos locais e esse grafo.
+O `service.yaml` declara as dependências diretas de cada serviço. O `ms-context-manager` mantém o **grafo** de relações entre todos os serviços do cliente, o que um repo isolado não consegue ver. O app desktop do `twig` apresenta documentos, repos locais e esse grafo.
 
 Cada serviço pode ter uma **criticidade** (`low`, `medium`, `high` ou `critical`, padrão `medium`), declarada pelo usuário no `service.yaml` ou inferida pelo sistema. Ela pesa principalmente nos [alertas](observability.md) e também na priorização de [débitos](technical-debt.md).
 
 ## Interfaces
 
-O `desktop-app` lê documentos e trabalha com repos locais, mostrando relações. O `web-app` cobre integrações, configurações e o CRUD de débitos acessíveis pelo navegador.
+O [`twig`](https://github.com/Pitaiya/twig) é o monorepo dos dois frontends. O app desktop lê repos locais e o grafo da organização e edita **só o conteúdo** dos documentos, sem tocar em metadados. O app web cobre integrações, configurações e o CRUD de débitos. O desenho está em `docs/architecture.md` do `twig`.
 
-As bases atuais são Go e Chi para o `ms-context-manager`, Electron, React e TypeScript para o desktop e React e TypeScript para a web. O formato final, o armazenamento e os contratos do contexto do cliente ainda precisam ser definidos. O frontmatter desta Station serve à navegação de contribuidores e seus agentes. Veja a [visão do produto](ecosystem.md).
+As bases atuais são Go e Chi para o `ms-context-manager`, React e TypeScript nos frontends, com Electron no desktop. O formato final, o armazenamento e os contratos do contexto do cliente ainda precisam ser definidos. O frontmatter desta Station serve à navegação de contribuidores e seus agentes. Veja a [visão do produto](ecosystem.md).

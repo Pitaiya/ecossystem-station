@@ -3,14 +3,14 @@ id: integrations
 title: Integrações com GitHub e Jira
 type: domain
 tags: [integrations, github, jira]
-repos: [web-app, ms-debt-manager, ms-auto-fixer, ms-context-manager, parrot]
+repos: [twig, ms-debt-manager, ms-auto-fixer, ms-context-manager, parrot]
 ---
 
 # Integrações com GitHub e Jira
 
 Vários componentes precisam falar com o GitHub: o `ms-debt-manager` (comentários e bloqueio em PR), o `ms-auto-fixer` (abrir PRs com correções) e o `ms-context-manager` (entregar por PR as mudanças nos arquivos de contexto). Para não repetir credenciais e tratamento de limites em cada serviço, o desenho prevê um **ponto único de integração**, o `ms-integrations` (antes `worker-integrations`). Ele ainda não tem repo.
 
-É um **ms**, e não um worker, porque tem API e estado próprios: recebe webhooks do provedor, atende o redirecionamento da instalação do GitHub App, guarda a configuração que o `web-app` define e mantém a ligação entre clientes, projetos e instalações. Consumir comandos com nova tentativa é uma parte interna dele.
+É um **ms**, e não um worker, porque tem API e estado próprios: recebe webhooks do provedor, atende o redirecionamento da instalação do GitHub App, guarda a configuração que o app web do `twig` define e mantém a ligação entre clientes, projetos e instalações. Consumir comandos com nova tentativa é uma parte interna dele.
 
 ## Papel
 
@@ -33,7 +33,7 @@ Vários componentes precisam falar com o GitHub: o `ms-debt-manager` (comentári
 
 **Webhooks.** `POST /webhooks/github` confere a assinatura, descarta entregas repetidas, grava o evento e responde logo. No início o serviço trata o ciclo de vida das instalações e dos repositórios, e o pedido de nova execução de um check, que ele repassa a quem criou o check.
 
-**Instalação.** O `web-app` abre o fluxo com um `state` assinado. O GitHub devolve o cliente ao serviço, que liga a instalação à empresa. O app exige a autorização do usuário na instalação, para ninguém usar o `installation_id` de outra empresa.
+**Instalação.** O app web do `twig` abre o fluxo com um `state` assinado. O GitHub devolve o cliente ao serviço, que liga a instalação à empresa. O app exige a autorização do usuário na instalação, para ninguém usar o `installation_id` de outra empresa.
 
 **Isolamento entre clientes.** Todo comando traz empresa e projeto, e o serviço confere que o repositório pertence a uma instalação daquela empresa antes de agir.
 
@@ -58,8 +58,8 @@ O mínimo, em fases. Na primeira: `Checks` e `Pull requests` (leitura e escrita)
 
 ## Jira
 
-Um débito pode virar um card no Jira, já com a criticidade e com a chave do débito para atualizar o card no lugar. A conexão é por OAuth por cliente, guardada e renovada pelo `ms-integrations`, e é configurada no `web-app`, que também é onde o cliente liga e ajusta os comentários e o bloqueio em PR. O contrato dessa criação ainda precisa ser definido.
+Um débito pode virar um card no Jira, já com a criticidade e com a chave do débito para atualizar o card no lugar. A conexão é por OAuth por cliente, guardada e renovada pelo `ms-integrations`, e é configurada no app web do `twig`, que também é onde o cliente liga e ajusta os comentários e o bloqueio em PR. O contrato dessa criação ainda precisa ser definido.
 
 ## Em aberto
 
-O repo, o dono, a stack e o deploy do `ms-integrations`. A autenticação entre serviços e a autorização das chamadas do `web-app`. De onde vem a ligação entre repositório e projeto, e quem guarda os limites da política de bloqueio (a proposta é o manager, que conhece os achados). O contrato dos comandos e dos eventos, que deve ir para `contracts`. Se o resultado de um comando é consultado por polling ou também publicado como evento. Como truncar um comentário longo (limite de 65.536 caracteres) e paginar as anotações de um check.
+O repo, o dono, a stack e o deploy do `ms-integrations`. A autenticação entre serviços e a autorização das chamadas do app web do `twig`. De onde vem a ligação entre repositório e projeto, e quem guarda os limites da política de bloqueio (a proposta é o manager, que conhece os achados). O contrato dos comandos e dos eventos, que deve ir para `contracts`. Se o resultado de um comando é consultado por polling ou também publicado como evento. Como truncar um comentário longo (limite de 65.536 caracteres) e paginar as anotações de um check.
