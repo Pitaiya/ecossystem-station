@@ -3,7 +3,7 @@ id: observability
 title: Observação e alertas
 type: domain
 tags: [observability, alerts, metrics]
-repos: [observer, ms-provider, worker-alert-broker, ms-diagnostics, ms-auto-fixer, web-app]
+repos: [observer, ms-provider, worker-alert-broker, ms-diagnostics, ms-auto-fixer, twig]
 ---
 
 # Observação e alertas
@@ -21,11 +21,13 @@ cluster do cliente              lado da Pitaiya
 
 - O `observer` roda no **cluster do cliente** e monitora os serviços de lá. Ele **envia** os dados para fora (push), em vez de a Pitaiya entrar no cluster. Como roda no ambiente do cliente, seu código é tratado como **público**: ele é um esqueleto que só fala com as APIs da Pitaiya. A identidade e a autorização vêm do certificado e da chave de API do cliente, ambos secretos. O `observer` **detecta alertas e coleta métricas**.
 - O `ms-provider` distribui o observer e concentra tudo que é autenticação: empresas, certificados, chaves de API e revogação. O observer **assina cada requisição** com a chave do certificado. Não há mTLS, porque o Render e a Cloudflare encerram o TLS antes da aplicação. Os formatos estão em `contracts`.
-- O **gateway** (`ms-vigilant`, desenhado, ainda sem repo) é o único que conversa com o observer. Ele guarda as métricas em **bucket**, organizadas por empresa, projeto, serviço e data, e publica eventos na **fila**. Os demais serviços consomem o bucket e a fila, e nenhum deles conversa com o observer.
+- O **gateway** (`ms-vigilant`, repo criado, sem código) é o único que conversa com o observer. Ele guarda as métricas em **bucket**, organizadas por empresa, projeto, serviço e data, e publica eventos na **fila**. Os demais serviços consomem o bucket e a fila, e nenhum deles conversa com o observer.
 - O `worker-alert-broker` consome a fila e encaminha os alertas.
 - O `ms-diagnostics` analisa os alertas. O diagnóstico também pode alimentar o fluxo de [débitos técnicos](technical-debt.md).
 - O `ms-auto-fixer` pode propor correções abrindo Pull Requests, com ajuda das [integrações](integrations.md).
-- O `web-app` é a interface para integrações e regras de usuário nesse fluxo.
+- O app web do `twig` é a interface para integrações e regras de usuário nesse fluxo.
+
+**Pessoas e software.** A autenticação do observer é a de software. Quem usa os apps entra com e-mail e senha pelo **Firebase Auth**, e o `ms-provider` guarda organizações, membros e papéis (dono e membro), conferindo o token do Firebase. Isso ainda não está implementado.
 
 ## Criticidade nos alertas
 

@@ -18,7 +18,7 @@ Se o formato já tem schema, ele é a fonte da verdade: o código se ajusta ao s
 | Schema | Dono do formato | Consumidores |
 | --- | --- | --- |
 | `service-manifest` (`service.yaml`) | `sdk-writer` | todos os repos, `parrot` |
-| `context-document` (frontmatter) | `sdk-writer` | `ms-context-manager`, `desktop-app` |
+| `context-document` (frontmatter) | `sdk-writer` | `ms-context-manager`, app desktop do `twig` |
 | `scan-report` (envelope e findings) | `parrot` | `ms-debt-manager` |
 | `observer-batch` (métricas e alertas) | `observer` | `ms-vigilant` |
 | `enrollment-request`, `renewal-request` | `observer` | `ms-provider` |
@@ -35,6 +35,10 @@ Esta tabela deve ser atualizada junto com o README do `contracts` quando um sche
 4. Nos repos afetados, atualize o código e os testes. Use os exemplos do `contracts` nos testes dos consumidores, fixando a tag usada.
 5. Atualize a Station: a tabela acima, a nota de contexto do domínio e o `handoff/service-manifest.md` se o `service.yaml` mudou.
 6. Em tarefas com mais de um repo, abra um PR por repo, vincule-os e indique a ordem: primeiro o `contracts`, depois os consumidores.
+
+## APIs HTTP
+
+As APIs que o `twig` consome são descritas em **OpenAPI** e também moram no `contracts`, de onde o `twig` gera o cliente. Ainda não há nenhum arquivo.
 
 ## O que o schema não cobre
 

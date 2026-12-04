@@ -8,7 +8,7 @@ repos: [parrot, gem-debt-scanner, ms-debt-manager, ms-auto-fixer, ms-database-sc
 
 # Análise de débitos técnicos
 
-Débito técnico é tudo que encarece mudanças futuras num serviço. A Pitaiya separa dois caminhos. O **scan na CI** detecta os débitos **não intencionais**, a partir do repositório. Os débitos **intencionais** (aqueles que a equipe sabe que está assumindo) são registrados pelo `web-app` e pelo CRUD do `ms-debt-manager`, que também mostra os não intencionais.
+Débito técnico é tudo que encarece mudanças futuras num serviço. A Pitaiya separa dois caminhos. O **scan na CI** detecta os débitos **não intencionais**, a partir do repositório. Os débitos **intencionais** (aqueles que a equipe sabe que está assumindo) são registrados pelo app web do `twig` e pelo CRUD do `ms-debt-manager`, que também mostra os não intencionais.
 
 ## Como o scan funciona
 

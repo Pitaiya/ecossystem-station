@@ -1,6 +1,5 @@
 repositories:
   contracts: https://github.com/Pitaiya/contracts.git
-  desktop-app: https://github.com/Pitaiya/desktop-app.git
   gem-debt-scanner: https://github.com/Pitaiya/gem-debt-scanner.git
   ms-auto-fixer: https://github.com/Pitaiya/ms-auto-fixer.git
   ms-automation: https://github.com/Pitaiya/ms-automation.git
@@ -9,8 +8,9 @@ repositories:
   ms-debt-manager: https://github.com/Pitaiya/ms-debt-manager.git
   ms-diagnostics: https://github.com/Pitaiya/ms-diagnostics.git
   ms-provider: https://github.com/Pitaiya/ms-provider.git
+  ms-vigilant: https://github.com/Pitaiya/ms-vigilant.git
   observer: https://github.com/Pitaiya/observer.git
   parrot: https://github.com/Pitaiya/parrot.git
   sdk-writer: https://github.com/Pitaiya/sdk-writer.git
-  web-app: https://github.com/Pitaiya/web-app.git
+  twig: https://github.com/Pitaiya/twig.git
   worker-alert-broker: https://github.com/Pitaiya/worker-alert-broker.git
