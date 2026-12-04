@@ -31,4 +31,4 @@ Cada serviço pode ter uma **criticidade** (`low`, `medium`, `high` ou `critical
 
 O [`twig`](https://github.com/Pitaiya/twig) é o monorepo dos dois frontends. O app desktop lê repos locais e o grafo da organização e edita **só o conteúdo** dos documentos, sem tocar em metadados. O app web cobre integrações, configurações e o CRUD de débitos. O desenho está em `docs/architecture.md` do `twig`.
 
-As bases atuais são Go e Chi para o `ms-context-manager`, React e TypeScript nos frontends, com Electron no desktop. O formato final, o armazenamento e os contratos do contexto do cliente ainda precisam ser definidos. O frontmatter desta Station serve à navegação de contribuidores e seus agentes. Veja a [visão do produto](ecosystem.md).
+As bases atuais são Go e Chi para o `ms-context-manager`, com PostgreSQL para o que o serviço guarda (veja a [stack](stack-managers.md)), React e TypeScript nos frontends, com Electron no desktop. O formato final e os contratos do contexto do cliente ainda precisam ser definidos. O frontmatter desta Station serve à navegação de contribuidores e seus agentes. Veja a [visão do produto](ecosystem.md).

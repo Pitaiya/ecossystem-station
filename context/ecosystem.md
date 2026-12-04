@@ -35,18 +35,18 @@ O resto roda do lado da Pitaiya. O cliente não precisa instalar nada além dess
 | Componente | Papel | Estado |
 | --- | --- | --- |
 | `observer` | Observação no cluster do cliente | Repo existe, scaffold Go |
-| `ms-provider` | Distribui o observer e gere certificados e chaves de API | Primeira versão em PR, com PostgreSQL, sem deploy |
+| `ms-provider` | Distribui o observer e gere certificados e chaves de API | Primeira versão na `main`, com PostgreSQL, sem deploy |
 | `ms-vigilant` | Gateway que recebe do observer, guarda métricas em bucket e publica na fila | Repo criado, sem código |
 | `worker-alert-broker` | Consome a fila, interpreta a criticidade dos alertas (módulo Elixir puro) e encaminha | Repo existe, Elixir, com o módulo de criticidade em PR |
 | `ms-diagnostics` | Análise e diagnóstico de alertas | Repo existe, scaffold Python |
 | `ms-auto-fixer` | Sugere correções e abre PRs | Repo existe, scaffold Python |
 | `parrot` | Núcleo, CLI e imagem dos scanners | Repo existe, núcleo funcional |
 | `gem-debt-scanner` | Scanner de débitos, plugin do `parrot` | Repo existe, com dois checks |
-| `ms-debt-manager` | Registra débitos e sustenta o CRUD | Repo existe, scaffold Go |
+| `ms-debt-manager` | Registra débitos e sustenta o CRUD | Repo existe, scaffold Go. Stack decidida: Go, Chi e PostgreSQL ([stack](stack-managers.md)) |
 | `ms-database-scanner` | Verificação de bancos relacionais | Repo existe. Escopo próprio, fora da família `parrot` |
-| `ms-context-manager` | Documentação, contexto e grafo de serviços | Repo existe, scaffold Go |
-| `sdk-writer` | Biblioteca que calcula as mudanças nos arquivos de contexto do repo do cliente, para o `ms-context-manager` aplicar. Linguagem proposta: Go | Repo existe, em implementação: já lê, edita e cria o `service.yaml` e os documentos de contexto |
-| `twig` | Monorepo dos frontends: web (integrações, configurações e débitos) e desktop (grafo e documentação) | Desenho em PR; o código ainda é o scaffold Electron |
+| `ms-context-manager` | Documentação, contexto e grafo de serviços | Repo existe, scaffold Go. Stack decidida: Go, Chi e PostgreSQL ([stack](stack-managers.md)) |
+| `sdk-writer` | Biblioteca que calcula as mudanças nos arquivos de contexto do repo do cliente, para o `ms-context-manager` aplicar. Linguagem: Go (decidida, veja a [stack](stack-managers.md)) | Repo existe, em implementação: já lê, edita e cria o `service.yaml` e os documentos de contexto |
+| `twig` | Monorepo dos frontends: web (integrações, configurações e débitos) e desktop (grafo e documentação) | Desenho registrado no repo; o código na `main` ainda é o scaffold Electron |
 | `ms-integrations` | Ponto único de integração com GitHub e Jira: guarda credenciais, recebe webhooks e executa comandos dos outros serviços. Antes `worker-integrations` | Desenhado, sem repo |
 | `contracts` | Contratos compartilhados | Schemas de `service.yaml`, documentos de contexto e relatório de scan, com exemplos e CI |
 | `ms-automation` | No catálogo, papel não registrado nestas notas | Repo existe |
@@ -60,7 +60,8 @@ O [catálogo](../workspace.yaml) lista só repos que existem. Os componentes des
 - Os scanners **nunca escrevem no repositório do cliente**. O `ms-context-manager`, via `sdk-writer`, é o único escritor dos arquivos de contexto e entrega as mudanças por Pull Request.
 - O `observer` é tratado como código público. A segurança vem das credenciais do cliente, não de esconder o código.
 - Os repos de scanners seguem o prefixo `gem-` e são carregados pelo `parrot`.
+- O `sdk-writer`, o `ms-context-manager` e o `ms-debt-manager` usam Go e, os dois serviços, Chi e PostgreSQL, com um banco por serviço. Um serviço não acessa o banco do outro. Veja a [stack](stack-managers.md).
 
 ## Em aberto
 
-A infraestrutura de deploy, o licenciamento e o empacotamento por módulo ainda precisam ser decididos. Seguem também em aberto o formato dos eventos, a persistência de cada serviço, o nome e o dono dos componentes desenhados e os contratos em `contracts`. Para nomes, stacks e limites dos componentes, use o desenho mais recente e os repos atuais. O `service.yaml` de cada repo e o código confirmam a situação técnica.
+O deploy usa [Render e Cloudflare](tooling.md), mas o destino de cada serviço, o licenciamento e o empacotamento por módulo ainda precisam ser decididos. Seguem também em aberto o formato dos eventos, a persistência dos demais serviços (a stack do `ms-context-manager` e do `ms-debt-manager` já está decidida), o nome e o dono dos componentes desenhados e os contratos em `contracts`. Para nomes, stacks e limites dos componentes, use o desenho mais recente e os repos atuais. O `service.yaml` de cada repo e o código confirmam a situação técnica.
