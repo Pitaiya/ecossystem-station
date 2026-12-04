@@ -12,3 +12,5 @@ Cada repo de serviço mantém o manifesto na raiz. Campos obrigatórios:
 `interfaces` é uma lista opcional de mapas com `name` e `protocol`. Registre interfaces existentes e indique seus contratos no README ou no handoff. `context` é um mapa opcional. Seu único campo hoje é `docs_dir`, a pasta dos documentos de contexto (padrão `docs`). `dependencies` é uma lista opcional de IDs do catálogo para dependências diretas já estabelecidas.
 
 Versões exatas ficam nos manifests de dependências. Instruções de execução ficam no README. Decisões específicas ficam no handoff.
+
+O schema deste formato está em [`contracts`](https://github.com/Pitaiya/contracts) (`schemas/service-manifest`). Mudou um campo? Siga o [handoff de contratos](contracts.md).

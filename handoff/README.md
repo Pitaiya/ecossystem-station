@@ -9,4 +9,5 @@ A Pitaiya organiza suas aplicações, serviços e contratos em repositórios ind
 - Use frontmatter `repos` com IDs do `workspace.yaml` nas notas que tratam de serviços específicos. Reserve as notas para contexto útil em tarefas futuras.
 - Mantenha contexto institucional privado na Station. Antes de copiar informações para um repo público, confirme que são adequadas para publicação.
 - Consulte o [fluxo de entrega por PR](submission.md) quando a pessoa pedir commit, push ou abertura de PR.
+- Ao criar ou mudar um formato compartilhado entre serviços (campo do `service.yaml`, frontmatter, payload, evento, comando, relatório), siga o [handoff de contratos](contracts.md).
 - Para criar ou padronizar um repo, siga o [guia de configuração](repository-setup.md).
