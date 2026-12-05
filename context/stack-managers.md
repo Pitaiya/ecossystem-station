@@ -25,7 +25,7 @@ Não entram por enquanto banco de grafos, Redis, broker de mensagens nem motor d
 
 ## Arquitetura interna dos managers
 
-A [ADR-0005](https://pitaiya.atlassian.net/wiki/spaces/CMED/pages/4161538), ainda como Proposta, define a organização do código do `ms-context-manager` e do `ms-debt-manager`: princípios da Clean Architecture, com pacotes por domínio em `internal/` e sem pastas por camada. O domínio não depende de infraestrutura. O resumo das regras e os pacotes previstos ficam no `handoff/README.md` de cada repo.
+A [ADR-0005](https://pitaiya.atlassian.net/wiki/spaces/CMED/pages/4161538) define a organização do código do `ms-context-manager` e do `ms-debt-manager`: princípios da Clean Architecture, com pacotes por domínio em `internal/` e sem pastas por camada. O domínio não depende de infraestrutura. O resumo das regras e os pacotes previstos ficam no `handoff/README.md` de cada repo.
 
 ## Pontos que pesaram
 
