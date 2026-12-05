@@ -15,11 +15,11 @@ Débito técnico é tudo que encarece mudanças futuras num serviço. A Pitaiya 
 - O [`parrot`](parrot.md) roda na CI do cliente, lê `.parrot` ou `service.yaml`, carrega os scanners instalados e monta o relatório. Ele não tem lógica de detecção.
 - Os scanners são gems em repos próprios com o prefixo `gem-`. Hoje existe o `gem-debt-scanner`, com dois checks: `overdue-debt` (anotações `TODO(debt: AAAA-MM-DD)` com prazo vencido) e `missing-ci-workflow` (repo sem workflow do GitHub Actions).
 - Os scanners **orquestram ferramentas existentes** e normalizam a saída. Só o que usa contexto do serviço é código próprio.
-- A saída é um **achado** padronizado: serviço, check, severidade, título, mensagem, localização, evidência, criticidade, dependências e um `fingerprint` estável. O `fingerprint` não usa número de linha, então o achado não "muda" quando o código se desloca. O formato deve ir para `contracts`.
+- A saída é um **achado** padronizado: serviço, check, severidade, título, mensagem, localização, evidência, criticidade, dependências e um `fingerprint` estável. O `fingerprint` não usa número de linha, então o achado não "muda" quando o código se desloca. O formato está em `contracts` (`schemas/scan-report`), com campos obrigatórios e valores de `severity` ainda propostos.
 
 ## Débitos novos em Pull Request
 
-O desenho prevê que, em PR, o scan compare o commit base com o do PR por `fingerprint` e marque cada achado como `new` ou `existing`. Só os scans da branch padrão valem como estado oficial dos débitos. Esta comparação ainda não está implementada.
+Em PR, o `parrot` compara o commit base com o do PR por `fingerprint` e marca cada achado como `new` ou `existing`. Se não conseguir ler o commit base, os achados ficam sem a marca e o relatório traz um aviso. Só os scans da branch padrão valem como estado oficial dos débitos.
 
 ## Comentários e bloqueio no PR
 
@@ -53,4 +53,4 @@ Dependências vulneráveis (OSV-Scanner), dependências defasadas (deps.dev, end
 - `ms-database-scanner`: verificação de bancos relacionais (consultas, latência, normalização). Tem escopo e dono próprios, e **não faz parte** da família `parrot`.
 - A criticidade em alertas não é um scanner do `parrot`: é um módulo do `worker-alert-broker`. Veja [observação e alertas](observability.md).
 
-O repo `contracts` foi reservado para os contratos compartilhados. Veja a [visão do produto](ecosystem.md).
+O repo `contracts` guarda os contratos compartilhados, entre eles o do relatório de scan. Veja a [visão do produto](ecosystem.md).

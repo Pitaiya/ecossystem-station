@@ -44,7 +44,7 @@ Vários componentes precisam falar com o GitHub: o `ms-debt-manager` (comentári
 Quem posta o comentário é a integração, não o scanner na CI. O resumo dos débitos novos do PR é um comentário atualizado no lugar, e comentários na linha do achado são possíveis quando há localização. O fluxo de um PR:
 
 1. a CI do cliente roda o `parrot`, que envia os achados ao `ms-debt-manager`;
-2. o manager compara com a base, monta o resumo e decide o resultado;
+2. o manager separa os débitos novos pela marca que o `parrot` põe em cada achado, monta o resumo e decide o resultado;
 3. o manager pede ao `ms-integrations` um `comment.upsert` e um `check.upsert`;
 4. o `ms-integrations` confere a instalação e atualiza o comentário e o Check Run.
 
