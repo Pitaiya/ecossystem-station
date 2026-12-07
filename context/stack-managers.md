@@ -19,13 +19,17 @@ O `sdk-writer`, o `ms-context-manager` e o `ms-debt-manager` têm a stack defini
 | Banco | PostgreSQL, com um banco lógico por serviço. Um serviço não acessa o banco do outro |
 | Acesso a dados | `pgx` (driver nativo) e `sqlc`, sem ORM |
 | Migrações | goose, com a mesma ferramenta nos dois serviços e uma pasta `db/migrations/` em cada um. O goose migra por um `*sql.DB` aberto com o adaptador `stdlib` do `pgx` |
-| Armazenamento de objetos | Cloudflare R2 em produção, com o código escrito contra a API do S3 e MinIO no desenvolvimento local |
+| Armazenamento de objetos | Cloudflare R2 em produção, com o código escrito contra a API do S3. No desenvolvimento local, SeaweedFS (`weed mini`), que substituiu o MinIO na [ADR-0006](https://pitaiya.atlassian.net/wiki/spaces/CMED/pages/4718594) |
 
 Não entram por enquanto banco de grafos, Redis, broker de mensagens nem motor de busca. A decisão será revista quando houver uma necessidade concreta.
 
 ## Arquitetura interna dos managers
 
 A [ADR-0005](https://pitaiya.atlassian.net/wiki/spaces/CMED/pages/4161538) define a organização do código do `ms-context-manager` e do `ms-debt-manager`: princípios da Clean Architecture, com pacotes por domínio em `internal/` e sem pastas por camada. O domínio não depende de infraestrutura. O resumo das regras e os pacotes previstos ficam no `handoff/README.md` de cada repo.
+
+## Ambiente local
+
+A [ADR-0006](https://pitaiya.atlassian.net/wiki/spaces/CMED/pages/4718594) troca o MinIO da ADR-0002 pelo SeaweedFS, porque o MinIO foi descontinuado e as imagens saíram do Docker Hub. O resto da ADR-0002 continua valendo. O `ms-debt-manager` sobe o PostgreSQL e o SeaweedFS com `make up`, e os passos ficam no README dele. O `ms-context-manager` adota o mesmo arranjo quando montar o ambiente local dele.
 
 ## Pontos que pesaram
 
